@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>Inbox Pulse</h1>
+    <span id="total-count" class="badge" hidden></span>
+  </header>
+
+  <nav id="tabs"></nav>
+
+  <main id="content">
+    <div class="state-loading">Loading...</div>
+  </main>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-header">
+      <button id="modal-back" class="modal-back">&larr;</button>
+      <div class="modal-title" id="modal-subject"></div>
+      <a id="modal-open" class="modal-open" target="_blank" rel="noopener" title="Open in Gmail">&#8599;</a>
+    </div>
+    <div class="modal-meta" id="modal-meta"></div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

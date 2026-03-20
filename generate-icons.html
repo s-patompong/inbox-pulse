@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Generate Inbox Pulse Icons</title>
+  <style>
+    body { font-family: sans-serif; padding: 40px; text-align: center; }
+    canvas { border: 1px solid #ccc; margin: 8px; }
+    a { display: inline-block; margin: 8px; padding: 8px 16px; background: #DB4437; color: #fff; text-decoration: none; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Inbox Pulse Icon Generator</h1>
+  <p>Right-click each icon and "Save image as..." or click the download links below.</p>
+  <div id="icons"></div>
+  <div id="links"></div>
+
+  <script>
+    const sizes = [16, 32, 48, 128];
+    const container = document.getElementById('icons');
+    const links = document.getElementById('links');
+
+    function drawIcon(size) {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+
+      const s = size;
+      const pad = s * 0.1;
+
+      // Envelope body
+      const ex = pad;
+      const ey = s * 0.25;
+      const ew = s - pad * 2;
+      const eh = s * 0.5;
+      const r = s * 0.06;
+
+      ctx.beginPath();
+      ctx.moveTo(ex + r, ey);
+      ctx.lineTo(ex + ew - r, ey);
+      ctx.quadraticCurveTo(ex + ew, ey, ex + ew, ey + r);
+      ctx.lineTo(ex + ew, ey + eh - r);
+      ctx.quadraticCurveTo(ex + ew, ey + eh, ex + ew - r, ey + eh);
+      ctx.lineTo(ex + r, ey + eh);
+      ctx.quadraticCurveTo(ex, ey + eh, ex, ey + eh - r);
+      ctx.lineTo(ex, ey + r);
+      ctx.quadraticCurveTo(ex, ey, ex + r, ey);
+      ctx.closePath();
+      ctx.fillStyle = '#DB4437';
+      ctx.fill();
+
+      // Envelope flap (V shape)
+      ctx.beginPath();
+      ctx.moveTo(ex, ey);
+      ctx.lineTo(s / 2, ey + eh * 0.45);
+      ctx.lineTo(ex + ew, ey);
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = Math.max(1, s * 0.06);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.stroke();
+
+      // Pulse line (heartbeat) below envelope
+      const py = ey + eh + s * 0.08;
+      const pw = ew * 0.8;
+      const px = (s - pw) / 2;
+      const amp = s * 0.06;
+
+      ctx.beginPath();
+      ctx.moveTo(px, py);
+      ctx.lineTo(px + pw * 0.3, py);
+      ctx.lineTo(px + pw * 0.4, py - amp);
+      ctx.lineTo(px + pw * 0.5, py + amp);
+      ctx.lineTo(px + pw * 0.6, py - amp * 0.5);
+      ctx.lineTo(px + pw * 0.7, py);
+      ctx.lineTo(px + pw, py);
+      ctx.strokeStyle = '#DB4437';
+      ctx.lineWidth = Math.max(1, s * 0.05);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.stroke();
+
+      return canvas;
+    }
+
+    sizes.forEach(size => {
+      const canvas = drawIcon(size);
+      canvas.title = `${size}x${size}`;
+      container.appendChild(canvas);
+
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png');
+      a.download = `icon-${size}.png`;
+      a.textContent = `Download ${size}x${size}`;
+      links.appendChild(a);
+    });
+  </script>
+</body>
+</html>
